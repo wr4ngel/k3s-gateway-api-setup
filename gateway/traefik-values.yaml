@@ -1,0 +1,14 @@
+providers:
+  kubernetesGateway:
+    enabled: true
+    allowCrossNamespace: true
+
+
+service:
+  type: LoadBalancer
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"

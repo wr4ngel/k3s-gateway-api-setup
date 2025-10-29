@@ -1,0 +1,17 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  # The ReferenceGrant must be in the target namespace (the namespace of the Service)
+  name: allow-traefik-route-to-whoami
+  namespace: my-app-ns 
+spec:
+  # 'From' defines the resources that are ALLOWED to make a reference
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    # Specify the namespace where the referencing HTTPRoute lives
+    namespace: traefik 
+  # 'To' defines the resources that can be referenced
+  to:
+  - group: "" # Core Kubernetes resources (like Service) use an empty group
+    kind: Service

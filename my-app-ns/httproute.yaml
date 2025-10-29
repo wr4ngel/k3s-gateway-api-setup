@@ -1,0 +1,24 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: my-website-route
+  namespace: traefik # The same namespace as your application
+spec:
+  parentRefs:
+  - name: my-gateway
+    namespace: traefik # Reference the Gateway we created in the Traefik namespace
+  hostnames:
+  - "www.ww0lf.eu" # The domain you want to use
+  - "ww0lf.eu"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: whoami-service
+      namespace: my-app-ns
+      port: 80
+      # You can optionally use the 'namespace' field here, but because 
+      # the HTTPRoute is in the same namespace as the service, it's not strictly needed.
+      # If the route was elsewhere, you'd use 'namespace: my-app-ns' here.
